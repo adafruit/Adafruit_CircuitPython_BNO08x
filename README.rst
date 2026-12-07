@@ -63,6 +63,7 @@ Usage Example
 
     import board
     import busio
+    from micropython import const
     from adafruit_bno08x.i2c import BNO08X_I2C
     from adafruit_bno08x import BNO_REPORT_ACCELEROMETER
 
