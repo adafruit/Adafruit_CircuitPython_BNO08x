@@ -115,6 +115,8 @@ class BNO08X_UART(BNO08X):
         channel_number = header.channel_number
         sequence_number = header.sequence_number
 
+        if Packet.is_error(header):
+            raise PacketError("Invalid channel number: %d" % channel_number)
         self._sequence_number[channel_number] = sequence_number
         if packet_byte_count == 0:
             raise PacketError("No packet available")

@@ -67,6 +67,8 @@ class BNO08X_I2C(BNO08X):
         channel_number = header.channel_number
         sequence_number = header.sequence_number
 
+        if Packet.is_error(header):
+            raise PacketError("Invalid channel number: %d" % channel_number)
         self._sequence_number[channel_number] = sequence_number
         if packet_byte_count == 0:
             self._dbg("SKIPPING NO PACKETS AVAILABLE IN i2c._read_packet")
