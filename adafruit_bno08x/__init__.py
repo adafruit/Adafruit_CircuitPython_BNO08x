@@ -368,7 +368,12 @@ def _separate_batch(packet: Packet, report_slices: list[Any]) -> None:
     next_byte_index = 0
     while next_byte_index < packet.header.data_length:
         report_id = packet.data[next_byte_index]
-        required_bytes = _report_length(report_id)
+        try:
+            required_bytes = _report_length(report_id)
+        except KeyError:
+            # A report id we don't parse. Its length is unknown, so the rest of
+            # the batch cannot be resynchronized: skip it instead of raising.
+            break
 
         unprocessed_byte_count = packet.header.data_length - next_byte_index
 
