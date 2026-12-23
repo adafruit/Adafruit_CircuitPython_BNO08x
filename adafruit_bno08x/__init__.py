@@ -301,7 +301,7 @@ def _parse_activity_classifier_report(report_bytes: bytearray) -> dict[str, str]
 
 def _parse_shake_report(report_bytes: bytearray) -> bool:
     shake_bitfield = unpack_from("<H", report_bytes, offset=4)[0]
-    return (shake_bitfield & 0x111) > 0
+    return (shake_bitfield & 0b111) > 0
 
 
 def parse_sensor_id(buffer: bytearray) -> tuple[int, ...]:
